@@ -1,6 +1,7 @@
 # 学习方法课：教师勘误 / Study Methods: Teacher's correction
 
-来源 / Origin: 虚构教师勘误 / Fictional teacher's correction  
+来源 / Origin: 虚构教师勘误 / Fictional teacher's correction
+
 日期 / Date: 2026-03-04
 
 ## Review schedule correction

@@ -1,6 +1,7 @@
 # 青湖周末摘记 / Green Lake weekend note
 
-来源 / Origin: 虚构旅行笔记 / Fictional travel note  
+来源 / Origin: 虚构旅行笔记 / Fictional travel note
+
 日期 / Date: 2026-04-10
 
 ## Lakeside path
