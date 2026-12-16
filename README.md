@@ -52,7 +52,7 @@ Invite me to provide a source, ingest it and answer a question with a citation. 
 | [template/](template/README.md) | 空白个人知识库模板（含 `README.md`、`AGENTS.md`、`raw/README.md`、`wiki/index.md`、`wiki/log.md`）。 / Blank personal wiki template with rules, source register, index and change log. |
 | [examples/study/](examples/study/README.md) | 备考复习虚构示例（含原始课程笔记、勘误留痕与间隔复习知识页）。 / Fictional study example showing notes, corrections and a spaced-review page. |
 | [examples/travel/](examples/travel/README.md) | 旅行规划虚构示例（含攻略原文与带出处清单的知识页）。 / Fictional travel example showing source capture and a cited itinerary page. |
-| [skills/karpathy-kb.md](skills/karpathy-kb.md) | **多分支通用 Obsidian Karpathy 知识库 Skill 提示词**：支持自主创建多个类 Submodule 独立分支、动态主分支锁定（在哪提问哪个即主分支）、默认读写隔离防污染、按需显式只读跨分支连接（不强行关联）、内置材料学/科研/工程/通用预设与 Obsidian 自动部署。 / Prompt to generate a multi-branch, submodule-isolated Obsidian LLM Wiki skill with dynamic primary-branch scoping, optional read-only cross-branch references, domain presets and automated Obsidian setup. |
+| [skills/karpathy-kb.md](skills/karpathy-kb.md) | **多分支通用 Obsidian Karpathy 知识库 Skill 提示词**：支持自主创建多个类 Submodule 独立分支、动态主分支锁定（在哪提问哪个即主分支）、默认读写隔离防污染、按需显式只读跨分支连接（不强行关联）、物理隔离的伴生实验数据库（Trigger 触发路由、自动同步总台账 `ledger/` 与 Python 代码优先定量分析/诊断周报）、内置 `mse` / `mse-psc` / `experiment` / `academic` / `engineering` / `general` 预设与 Obsidian 自动部署。 / Prompt to generate a multi-branch, submodule-isolated Obsidian LLM Wiki skill with dynamic primary-branch scoping, optional read-only cross-branch references, a trigger-routed companion experiment database (auto ledger + code-first quantitative analysis), domain presets and automated Obsidian setup. |
 | [skills/mse-lab-report.md](skills/mse-lab-report.md) | **材料科学与工程实验报告 Skill 提示词**：固化强制 Plan 审批闸门、双模型协作审计、SCI 绘图规范、零防御性写作与参考文献零幻觉核验。 / Prompt to generate a Materials Science & Engineering lab-report skill with a mandatory plan gate, dual-model review, SCI figure rules, zero defensive writing and verified references. |
 | [PLAN.md](PLAN.md) | 项目设计方案、验收标准与参考来源。 / Project design, acceptance criteria and inspirations. |
 | [LICENSE](LICENSE) | MIT 开源许可协议。 / MIT License. |
@@ -61,7 +61,7 @@ Invite me to provide a source, ingest it and answer a question with a citation. 
 
 除轻量级个人知识库启动卡外，`skills/` 目录还收录了可直接交给 AI 助手生成完整 Agent Skill（含 `SKILL.md`、`references/` 与 `scripts/`）的结构化提示词：
 
-- **[多分支通用 Karpathy 知识库（`skills/karpathy-kb.md`）](skills/karpathy-kb.md)**：适合需要同时维护多个学科、项目或生活专题的使用者。每个分支类似独立的 Git Submodule，拥有专属的 `raw/`、`wiki/`、`SCHEMA.md` 与 `BRANCH_PROFILE.md`；**在哪个分支下提问，哪个分支即为当前主分支**，默认严格锁定主分支检索以防上下文污染；仅在确实存在自然关联时才登记只读跨分支引用，无关联的分支无需强行连接。
+- **[多分支通用 Karpathy 知识库（`skills/karpathy-kb.md`）](skills/karpathy-kb.md)**：适合需要同时维护多个学科、项目或科研实验的使用者。每个知识分支类似独立的 Git Submodule，拥有专属的 `raw/`、`wiki/`、`SCHEMA.md` 与 `BRANCH_PROFILE.md`；**在哪个分支下提问，哪个分支即为当前主分支**，默认严格锁定主分支检索以防污染，无关联的分支无需强行连接；同时支持物理隔离的**伴生实验数据库（Submodule DB + Trigger 路由）**，通过自动同步台账（`ledger/experiments.csv & .json`）与标准处理表（`processed/`）让 AI 用 Python 代码直接做定量分析与诊断周报，绝不反污染纯净知识库。
 - **[材料科学与工程实验报告（`skills/mse-lab-report.md`）](skills/mse-lab-report.md)**：适合面向实验数据与表征图谱撰写严谨学术报告的场景，支持生成可分享给他人使用的完整实验报告 Skill。
 
 使用方法 / How to use `skills/`:
