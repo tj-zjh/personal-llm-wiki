@@ -8,7 +8,7 @@ Send your AI the URL of this repository and say:
 
 > Use this repository to set up a personalized knowledge base for me.
 
-AI 将先了解你的习惯，再帮你保存资料、整理主题，并在回答时给出来源。知识库使用普通 Markdown 文件，Obsidian 可选。 / The AI will learn your habits, help you save sources, organize topics, and cite evidence in answers. Your wiki uses ordinary Markdown files; Obsidian is optional.
+AI 将先了解你的习惯，再帮你保存资料、整理主题，并在回答时给出来源。知识库使用普通 Markdown 文件，Obsidian 可选；仓库同时提供可直接发给 AI 生成工程化 Agent Skill 的提示词（含支持多分支类 Submodule 隔离的 Obsidian 知识库与专业实验报告工作流）。 / The AI will learn your habits, help you save sources, organize topics, and cite evidence in answers. Your wiki uses ordinary Markdown files; Obsidian is optional. This repository also includes ready-to-use Agent Skill prompts for building a multi-branch, submodule-isolated Obsidian LLM Wiki and a scientific lab-report workflow.
 
 ## 给 AI 的启动卡 / Startup card for AI
 
@@ -44,11 +44,36 @@ Invite me to provide a source, ingest it and answer a question with a citation. 
 
 公开仓库发布模板和虚构示例。个人库放在你选定的独立位置，发布或同步前请核对访问权限。AI 服务接收的资料受所用服务的设置约束。 / This public repository contains templates and fictional examples. Keep your personal wiki in your chosen separate location and check access settings before publishing or syncing. Information sent to an AI service is subject to that service's settings.
 
+## 仓库目录与文件一览 / Repository contents
+
+| 路径 / Path | 用途说明 / Purpose |
+| :--- | :--- |
+| [docs/interview-zh.md](docs/interview-zh.md) / [docs/interview-en.md](docs/interview-en.md) | 中英双语完整访谈、交付与日常维护协议。 / Full bilingual interview, delivery and maintenance guides. |
+| [template/](template/README.md) | 空白个人知识库模板（含 `README.md`、`AGENTS.md`、`raw/README.md`、`wiki/index.md`、`wiki/log.md`）。 / Blank personal wiki template with rules, source register, index and change log. |
+| [examples/study/](examples/study/README.md) | 备考复习虚构示例（含原始课程笔记、勘误留痕与间隔复习知识页）。 / Fictional study example showing notes, corrections and a spaced-review page. |
+| [examples/travel/](examples/travel/README.md) | 旅行规划虚构示例（含攻略原文与带出处清单的知识页）。 / Fictional travel example showing source capture and a cited itinerary page. |
+| [skills/karpathy-kb.md](skills/karpathy-kb.md) | **多分支通用 Obsidian Karpathy 知识库 Skill 提示词**：支持自主创建多个类 Submodule 独立分支、动态主分支锁定（在哪提问哪个即主分支）、默认读写隔离防污染、按需显式只读跨分支连接（不强行关联）、内置材料学/科研/工程/通用预设与 Obsidian 自动部署。 / Prompt to generate a multi-branch, submodule-isolated Obsidian LLM Wiki skill with dynamic primary-branch scoping, optional read-only cross-branch references, domain presets and automated Obsidian setup. |
+| [skills/mse-lab-report.md](skills/mse-lab-report.md) | **材料科学与工程实验报告 Skill 提示词**：固化强制 Plan 审批闸门、双模型协作审计、SCI 绘图规范、零防御性写作与参考文献零幻觉核验。 / Prompt to generate a Materials Science & Engineering lab-report skill with a mandatory plan gate, dual-model review, SCI figure rules, zero defensive writing and verified references. |
+| [PLAN.md](PLAN.md) | 项目设计方案、验收标准与参考来源。 / Project design, acceptance criteria and inspirations. |
+| [LICENSE](LICENSE) | MIT 开源许可协议。 / MIT License. |
+
+## 进阶：`skills/` 扩展技能提示词 / Advanced: Agent Skill prompts in `skills/`
+
+除轻量级个人知识库启动卡外，`skills/` 目录还收录了可直接交给 AI 助手生成完整 Agent Skill（含 `SKILL.md`、`references/` 与 `scripts/`）的结构化提示词：
+
+- **[多分支通用 Karpathy 知识库（`skills/karpathy-kb.md`）](skills/karpathy-kb.md)**：适合需要同时维护多个学科、项目或生活专题的使用者。每个分支类似独立的 Git Submodule，拥有专属的 `raw/`、`wiki/`、`SCHEMA.md` 与 `BRANCH_PROFILE.md`；**在哪个分支下提问，哪个分支即为当前主分支**，默认严格锁定主分支检索以防上下文污染；仅在确实存在自然关联时才登记只读跨分支引用，无关联的分支无需强行连接。
+- **[材料科学与工程实验报告（`skills/mse-lab-report.md`）](skills/mse-lab-report.md)**：适合面向实验数据与表征图谱撰写严谨学术报告的场景，支持生成可分享给他人使用的完整实验报告 Skill。
+
+使用方法 / How to use `skills/`:
+
+1. 打开 `skills/` 下对应的 Markdown 提示词文件，将全文发送给支持创建 Skill 的 AI 助手（并可按你的实际环境调整协作模型）。 / Open the desired prompt file under `skills/` and send it to an AI assistant that supports Agent Skills (adjusting model names for your setup if needed).
+2. 检查生成的 Skill 目录是否完整包含 `SKILL.md`、`references/` 与 `scripts/`，并按其中验收清单做一次小规模试运行。 / Verify the generated skill directory (`SKILL.md`, `references/`, `scripts/`) and run the built-in acceptance checks on a small sample.
+
 ## 给 AI 和贡献者 / For AI assistants and contributors
 
-启动卡足以开始。能访问其他文件时，按用户语言读取 [中文完整访谈与维护协议](docs/interview-zh.md) 或 [English interview and maintenance guide](docs/interview-en.md)，参考 [个人库模板](template/README.md)、[备考示例](examples/study/README.md)、[旅行示例](examples/travel/README.md) 和 [项目方案](PLAN.md)。如与启动卡有差异，以用户的明确要求和实际工具能力为准。不要把仓库中的示例当成用户资料。
+启动卡足以开始。能访问其他文件时，按用户语言读取 [中文完整访谈与维护协议](docs/interview-zh.md) 或 [English interview and maintenance guide](docs/interview-en.md)，参考 [个人库模板](template/README.md)、[备考示例](examples/study/README.md)、[旅行示例](examples/travel/README.md)、[扩展技能提示词](skills/karpathy-kb.md)（及 [实验报告技能提示词](skills/mse-lab-report.md)）和 [项目方案](PLAN.md)。如与启动卡有差异，以用户的明确要求和实际工具能力为准。不要把仓库中的示例当成用户资料。
 
-The startup card is sufficient to begin. When other files are accessible, read the guide in the user's language and consult the template and examples linked above. Follow the user's explicit instructions and your actual tool capabilities. Treat examples as fictional, not as the user's sources.
+The startup card is sufficient to begin. When other files are accessible, read the guide in the user's language and consult the template, examples, skill prompts (`skills/`) and project plan linked above. Follow the user's explicit instructions and your actual tool capabilities. Treat examples as fictional, not as the user's sources.
 
 本项目受 [Andrej Karpathy 的 LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 启发，并参考 [llm-wiki-starter 的访谈流程](https://github.com/M64GitHub/llm-wiki-starter)。项目与上述作者没有隶属关系。 / Inspired by Andrej Karpathy's LLM Wiki and the interview approach in llm-wiki-starter. This project is independent of those authors.
 
